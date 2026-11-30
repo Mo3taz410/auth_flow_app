@@ -63,6 +63,9 @@ class AuthClientImpl implements AuthClient {
   }
 
   @override
+  Stream<AuthState> get onAuthStateChange => goTrueClient.onAuthStateChange;
+
+  @override
   Future<void> sendMagicLink({required String email}) {
     // TODO: implement sendMagicLink
     throw UnimplementedError();

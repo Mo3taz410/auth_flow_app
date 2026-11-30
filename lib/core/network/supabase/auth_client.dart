@@ -12,5 +12,6 @@ abstract class AuthClient {
   Future<AuthResponse> verifyPhoneNumber({required String phoneNumber, required String otpCode});
   User? get currentUser;
   Future<void> signOut();
+  Stream<AuthState> get onAuthStateChange;
   Future<void> sendMagicLink({required String email});
 }
