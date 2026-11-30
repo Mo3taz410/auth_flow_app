@@ -10,5 +10,7 @@ abstract class AuthClient {
   Future<bool> signInWithOAuth({required String callbackUrl, required OAuthProvider provider});
   Future<void> signInWithPhoneNumber({required String phoneNumber});
   Future<AuthResponse> verifyPhoneNumber({required String phoneNumber, required String otpCode});
+  User? get currentUser;
+  Future<void> signOut();
   Future<void> sendMagicLink({required String email});
 }

@@ -9,10 +9,15 @@ class SessionDataSourceImpl implements SessionDataSource {
   SessionDataSourceImpl(this._authClient);
 
   @override
-  Future<UserModel?> getCurrentUser() async {
+  UserModel? getCurrentUser() {
     try {
-      // TODO: Implement getCurrentUser
-      throw UnimplementedError('getCurrentUser not implemented yet');
+      final user = _authClient.currentUser;
+      if (user == null) {
+        return null;
+      }
+      return UserModel.fromSupabaseUser(user);
+    } on AuthException {
+      rethrow;
     } catch (e) {
       throw ServerException('Failed to get current user: ${e.toString()}');
     }
@@ -21,8 +26,7 @@ class SessionDataSourceImpl implements SessionDataSource {
   @override
   Future<void> signOut() async {
     try {
-      // TODO: Implement signOut
-      throw UnimplementedError('signOut not implemented yet');
+      await _authClient.signOut();
     } on AuthException {
       rethrow;
     } catch (e) {

@@ -55,6 +55,14 @@ class AuthClientImpl implements AuthClient {
   }
 
   @override
+  User? get currentUser => goTrueClient.currentUser;
+
+  @override
+  Future<void> signOut() async {
+    return await goTrueClient.signOut(scope: SignOutScope.global);
+  }
+
+  @override
   Future<void> sendMagicLink({required String email}) {
     // TODO: implement sendMagicLink
     throw UnimplementedError();

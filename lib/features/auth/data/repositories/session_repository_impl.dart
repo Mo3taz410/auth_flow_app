@@ -8,14 +8,12 @@ import 'package:auth_flow_app/features/auth/domain/repositories/session_reposito
 class SessionRepositoryImpl implements SessionRepository {
   final SessionDataSource _sessionDataSource;
 
-  SessionRepositoryImpl({
-    required SessionDataSource sessionDataSource,
-  }) : _sessionDataSource = sessionDataSource;
+  SessionRepositoryImpl({required SessionDataSource sessionDataSource}) : _sessionDataSource = sessionDataSource;
 
   @override
-  Future<Either<Failure, UserEntity?>> getCurrentUser() async {
+  Either<Failure, UserEntity?> getCurrentUser() {
     try {
-      final user = await _sessionDataSource.getCurrentUser();
+      final user = _sessionDataSource.getCurrentUser();
       return Right(user);
     } on ServerException catch (e) {
       return Left(ServerFailure(e.message));
