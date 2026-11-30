@@ -35,6 +35,26 @@ class AuthClientImpl implements AuthClient {
   }
 
   @override
+  Future<AuthResponse> signInWithIdToken({required String idToken, required OAuthProvider provider}) async {
+    return await goTrueClient.signInWithIdToken(idToken: idToken, provider: provider);
+  }
+
+  @override
+  Future<bool> signInWithOAuth({required String callbackUrl, required OAuthProvider provider}) async {
+    return await goTrueClient.signInWithOAuth(redirectTo: callbackUrl, provider);
+  }
+
+  @override
+  Future<void> signInWithPhoneNumber({required String phoneNumber}) async {
+    await goTrueClient.signInWithOtp(phone: phoneNumber);
+  }
+
+  @override
+  Future<AuthResponse> verifyPhoneNumber({required String phoneNumber, required String otpCode}) async {
+    return await goTrueClient.verifyOTP(phone: phoneNumber, token: otpCode, type: OtpType.sms);
+  }
+
+  @override
   Future<void> sendMagicLink({required String email}) {
     // TODO: implement sendMagicLink
     throw UnimplementedError();

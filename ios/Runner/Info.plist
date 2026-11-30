@@ -63,6 +63,14 @@
                 <string>com.googleusercontent.apps.593794415929-334s71df266tf6agan5ha7j2qn0d9bj2</string>
             </array>
         </dict>
+        <dict>
+            <key>CFBundleTypeRole</key>
+            <string>Editor</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>com.mo3taz.authflow</string>
+            </array>
+        </dict>
     </array>
 </dict>
 </plist>

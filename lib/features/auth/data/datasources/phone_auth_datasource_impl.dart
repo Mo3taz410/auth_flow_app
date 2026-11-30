@@ -11,8 +11,7 @@ class PhoneAuthDataSourceImpl implements PhoneAuthDataSource {
   @override
   Future<void> sendOTP({required String phoneNumber}) async {
     try {
-      // TODO: Implement sendOTP
-      throw UnimplementedError('sendOTP not implemented yet');
+      await _authClient.signInWithPhoneNumber(phoneNumber: phoneNumber);
     } on AuthException {
       rethrow;
     } catch (e) {
@@ -23,8 +22,11 @@ class PhoneAuthDataSourceImpl implements PhoneAuthDataSource {
   @override
   Future<UserModel> verifyOTP({required String phoneNumber, required String otpCode}) async {
     try {
-      // TODO: Implement verifyOTP
-      throw UnimplementedError('verifyOTP not implemented yet');
+      final authResponse = await _authClient.verifyPhoneNumber(phoneNumber: phoneNumber, otpCode: otpCode);
+      if (authResponse.user == null) {
+        throw AuthException('Failed to verify OTP');
+      }
+      return UserModel.fromSupabaseUser(authResponse.user!);
     } on AuthException {
       rethrow;
     } catch (e) {
