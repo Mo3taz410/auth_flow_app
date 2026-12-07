@@ -3,7 +3,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 class AuthClientImpl implements AuthClient {
   final GoTrueClient goTrueClient;
-  AuthClientImpl(this.goTrueClient);
+  final FunctionsClient functionsClient;
+  AuthClientImpl(this.goTrueClient, this.functionsClient);
 
   @override
   Future<AuthResponse> signUpWithEmail({
@@ -66,8 +67,22 @@ class AuthClientImpl implements AuthClient {
   Stream<AuthState> get onAuthStateChange => goTrueClient.onAuthStateChange;
 
   @override
+  Future<UserResponse> updateUser(UserAttributes attributes) async {
+    return await goTrueClient.updateUser(attributes);
+  }
+
+  @override
   Future<void> sendMagicLink({required String email}) {
     // TODO: implement sendMagicLink
     throw UnimplementedError();
+  }
+
+  @override
+  Future<void> deleteAccount() async {
+    final response = await functionsClient.invoke('bright-responder');
+    await goTrueClient.signOut(scope: SignOutScope.global);
+    if (response.status != 200) {
+      throw const AuthException('Failed to delete account');
+    }
   }
 }

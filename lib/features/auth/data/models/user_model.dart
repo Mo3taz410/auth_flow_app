@@ -18,9 +18,9 @@ class UserModel extends UserEntity {
       email: user.email ?? '',
       isEmailVerified: user.confirmationSentAt != null,
       createdAt: DateTime.parse(user.createdAt),
-      displayName: user.userMetadata?['display_name'],
+      displayName: user.userMetadata?['display_name'] ?? user.userMetadata?['name'] ?? user.userMetadata?['full_name'],
       phoneNumber: user.phone,
-      photoUrl: user.userMetadata?['photo_url'],
+      photoUrl: user.userMetadata?['photo_url'] ?? user.userMetadata?['avatar_url'],
     );
   }
 

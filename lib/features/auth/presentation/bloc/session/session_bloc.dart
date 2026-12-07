@@ -30,7 +30,7 @@ class SessionBloc extends Bloc<SessionEvent, SessionState> {
   Future<void> _onCheckAuthStatus(CheckAuthStatusEvent event, Emitter<SessionState> emit) async {
     emit(const SessionLoading());
 
-    final result = await sessionRepository.getCurrentUser();
+    final result = sessionRepository.getCurrentUser();
 
     result.fold((failure) => emit(SessionError(message: failure.message)), (user) {
       if (user != null) {

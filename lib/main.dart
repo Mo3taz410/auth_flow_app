@@ -7,6 +7,7 @@ import 'package:auth_flow_app/features/auth/presentation/bloc/session/session_st
 import 'package:auth_flow_app/features/auth/presentation/screens/home_screen.dart';
 import 'package:auth_flow_app/features/auth/presentation/screens/login_screen.dart';
 import 'package:auth_flow_app/features/auth/presentation/screens/phone_auth_screen.dart';
+import 'package:auth_flow_app/features/auth/presentation/screens/profile_screen.dart';
 import 'package:auth_flow_app/features/auth/presentation/screens/reset_password_screen.dart';
 import 'package:auth_flow_app/features/auth/presentation/screens/signup_screen.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
@@ -37,6 +38,7 @@ class MyApp extends StatelessWidget {
           '/signup': (context) => const SignupPage(),
           '/home': (context) => const HomePage(),
           '/forgot-password': (context) => const ResetPasswordPage(),
+          '/profile': (context) => const ProfilePage(),
           '/phone-auth': (context) => const PhoneAuthPage(),
         },
       ),

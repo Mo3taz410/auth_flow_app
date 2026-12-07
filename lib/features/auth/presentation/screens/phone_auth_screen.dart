@@ -12,10 +12,7 @@ class PhoneAuthPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => sl<PhoneAuthBloc>(),
-      child: const PhoneAuthView(),
-    );
+    return BlocProvider(create: (context) => sl<PhoneAuthBloc>(), child: const PhoneAuthView());
   }
 }
 
@@ -42,60 +39,40 @@ class _PhoneAuthViewState extends State<PhoneAuthView> {
 
   void _onSendOtpPressed() {
     if (_formKey.currentState!.validate()) {
-      context.read<PhoneAuthBloc>().add(
-            SendOTPEvent(phoneNumber: _phoneController.text.trim()),
-          );
+      context.read<PhoneAuthBloc>().add(SendOTPEvent(phoneNumber: _phoneController.text.trim()));
     }
   }
 
   void _onVerifyOtpPressed() {
     if (_otpController.text.trim().isNotEmpty) {
       context.read<PhoneAuthBloc>().add(
-            VerifyOTPEvent(
-              phoneNumber: _phoneController.text.trim(),
-              otpCode: _otpController.text.trim(),
-            ),
-          );
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Please enter the OTP code'),
-          backgroundColor: Colors.orange,
-        ),
+        VerifyOTPEvent(phoneNumber: _phoneController.text.trim(), otpCode: _otpController.text.trim()),
       );
+    } else {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(const SnackBar(content: Text('Please enter the OTP code'), backgroundColor: Colors.orange));
     }
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(_isOtpSent ? 'Verify OTP' : 'Phone Login'),
-      ),
+      appBar: AppBar(title: Text(_isOtpSent ? 'Verify OTP' : 'Phone Login')),
       body: BlocListener<PhoneAuthBloc, PhoneAuthState>(
         listener: (context, state) {
           if (state is PhoneAuthError) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(state.message),
-                backgroundColor: Colors.red,
-              ),
-            );
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text(state.message), backgroundColor: Colors.red));
           } else if (state is OTPSent) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text('OTP sent to ${state.phoneNumber}'),
-              ),
-            );
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('OTP sent to ${state.phoneNumber}')));
             setState(() {
               _isOtpSent = true;
             });
           } else if (state is PhoneAuthSuccess) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('Phone authentication successful!'),
-                backgroundColor: Colors.green,
-              ),
+              const SnackBar(content: Text('Phone authentication successful!'), backgroundColor: Colors.green),
             );
             Navigator.of(context).pushReplacementNamed('/home');
           }

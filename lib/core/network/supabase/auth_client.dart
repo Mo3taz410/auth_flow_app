@@ -13,5 +13,7 @@ abstract class AuthClient {
   User? get currentUser;
   Future<void> signOut();
   Stream<AuthState> get onAuthStateChange;
+  Future<UserResponse> updateUser(UserAttributes attributes);
   Future<void> sendMagicLink({required String email});
+  Future<void> deleteAccount();
 }

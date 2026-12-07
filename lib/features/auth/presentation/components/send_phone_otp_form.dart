@@ -20,10 +20,7 @@ class SendPhoneOtpForm extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const SizedBox(height: 20),
-          const Text(
-            'Phone Authentication',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-          ),
+          const Text('Phone Authentication', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
           const Text(
             'Enter your phone number with country code (e.g. +1234567890) to receive an OTP code.',
@@ -52,9 +49,7 @@ class SendPhoneOtpForm extends StatelessWidget {
           const SizedBox(height: 24),
           ElevatedButton(
             onPressed: onSendOtpPressed,
-            style: ElevatedButton.styleFrom(
-              padding: const EdgeInsets.symmetric(vertical: 16),
-            ),
+            style: ElevatedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
             child: const Text('Send OTP Code'),
           ),
         ],
